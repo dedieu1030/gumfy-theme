@@ -1,0 +1,53 @@
+{
+  "sections": {
+    "discover_hero": {
+      "type": "discover-hero",
+      "settings": {
+        "search_placeholder": "Search products",
+        "show_cart": true,
+        "show_filter_button": true
+      }
+    },
+    "featured_products": {
+      "type": "featured-products",
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {}
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {}
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3"
+      ],
+      "settings": {
+        "heading": "Featured products"
+      }
+    },
+    "product_grid": {
+      "type": "product-grid",
+      "settings": {
+        "heading": "On the market",
+        "show_filters": true,
+        "show_tabs": true,
+        "tab_1_label": "Trending",
+        "tab_2_label": "Best Sellers",
+        "tab_3_label": "Hot & New"
+      }
+    }
+  },
+  "order": [
+    "discover_hero",
+    "featured_products",
+    "product_grid"
+  ]
+}

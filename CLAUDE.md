@@ -1,0 +1,1 @@
+/Users/dedieu/Gumfy/gumfy-theme/AGENTS.md

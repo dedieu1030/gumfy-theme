@@ -1,0 +1,99 @@
+{% comment %}
+  Discover Hero Section - Header with search and filters
+  Adapted from Gumroad for single-vendor Shopify store
+{% endcomment %}
+
+<header class="hero relative z-20 border-t-0 border-b border-border bg-body px-4 py-8 lg:ps-16 lg:pe-16">
+  <div class="flex w-full flex-col gap-4">
+    {%- comment -%} Logo and Navigation {%- endcomment -%}
+    <div class="flex w-full items-center justify-between">
+      <a href="{{ routes.root_url }}" class="logo-full flex aspect-157/22 w-[245px]! shrink-0 items-center" aria-label="{{ shop.name }}">
+        {%- if section.settings.logo -%}
+          <img src="{{ section.settings.logo | image_url: width: 245 }}" alt="{{ shop.name }}" loading="eager" width="245" height="35">
+        {%- else -%}
+          <span class="text-2xl font-bold">{{ shop.name }}</span>
+        {%- endif -%}
+      </a>
+      
+      <div class="flex items-center gap-4">
+        {%- comment -%} Cart icon or account links can go here {%- endcomment -%}
+        {%- if section.settings.show_cart -%}
+          <a href="{{ routes.cart_url }}" class="button" aria-label="Cart">
+            <span class="icon">🛒</span>
+            <span id="cart-count">{{ cart.item_count }}</span>
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- comment -%} Search and Filter {%- endcomment -%}
+    <div class="flex w-full items-center gap-4">
+      <div class="min-w-0 grow">
+        <div class="combobox flex-1">
+          <form action="{{ routes.search_url }}" method="get" role="search">
+            <div class="input">
+              <span class="icon icon-solid-search"></span>
+              <input
+                type="search"
+                name="q"
+                class="cursor-text!"
+                placeholder="{{ section.settings.search_placeholder | default: 'Search products' }}"
+                aria-label="{{ section.settings.search_placeholder | default: 'Search products' }}"
+                value="{{ search.terms | escape }}"
+              >
+            </div>
+          </form>
+        </div>
+      </div>
+      
+      {%- if section.settings.show_filter_button -%}
+        <div role="nav">
+          <button 
+            class="button" 
+            type="button" 
+            aria-label="Filters"
+            data-filter-toggle
+          >
+            <span class="icon icon-filter"></span>
+          </button>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Discover Hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Search Placeholder",
+      "default": "Search products"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart",
+      "label": "Show Cart Icon",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_filter_button",
+      "label": "Show Filter Button",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Discover Hero"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,167 @@
+{% comment %}
+  Featured Products Carousel
+  Horizontal scrolling showcase for featured products
+{% endcomment %}
+
+<section class="grid gap-4">
+  <header class="flex items-center justify-between">
+    <h2>{{ section.settings.heading }}</h2>
+    <div class="flex items-center gap-2">
+      <button data-carousel-prev aria-label="Previous">
+        <span class="icon icon-arrow-left text-xl"></span>
+      </button>
+      <span data-carousel-counter>1 / {{ section.blocks.size }}</span>
+      <button data-carousel-next aria-label="Next">
+        <span class="icon icon-arrow-right text-xl"></span>
+      </button>
+    </div>
+  </header>
+  
+  <div class="carousel">
+    <div class="carousel__track" data-carousel-track>
+      {%- for block in section.blocks -%}
+        {%- assign product = block.settings.product -%}
+        {%- if product != blank -%}
+          <article class="product-card--featured" {{ block.shopify_attributes }}>
+            {%- comment -%} Product Image {%- endcomment -%}
+            <figure>
+              {%- if product.featured_image -%}
+                <img 
+                  src="{{ product.featured_image | image_url: width: 800 }}" 
+                  alt="{{ product.featured_image.alt | escape }}"
+                  loading="lazy"
+                  width="800"
+                  height="800"
+                >
+              {%- endif -%}
+            </figure>
+            
+            {%- comment -%} Product Content {%- endcomment -%}
+            <section class="card-content">
+              <header class="card-header">
+                <a href="{{ product.url }}" class="stretched-link">
+                  <h2 class="card-title">{{ product.title }}</h2>
+                </a>
+                
+                {%- if product.description != blank -%}
+                  <small class="card-description">
+                    {{ product.description | strip_html | truncate: 120 }}
+                  </small>
+                {%- endif -%}
+              </header>
+              
+              <footer class="card-footer">
+                {%- comment -%} Price {%- endcomment -%}
+                <div class="flex-1">
+                  <div class="price-badge">
+                    <div class="price-badge__content">
+                      <div class="price-badge__price">
+                        {{ product.price | money }}
+                        {%- if product.compare_at_price > product.price -%}
+                          <span class="text-muted line-through text-sm">
+                            {{ product.compare_at_price | money }}
+                          </span>
+                        {%- endif -%}
+                      </div>
+                      <div class="price-badge__arrow"></div>
+                      <div class="price-badge__arrow-fill"></div>
+                    </div>
+                  </div>
+                </div>
+                
+                {%- comment -%} Rating (if using a review app) {%- endcomment -%}
+                {%- if product.metafields.reviews.rating.value != blank -%}
+                  <div class="rating" aria-label="Rating">
+                    <span class="icon icon-solid-star"></span>
+                    <span class="rating-average">{{ product.metafields.reviews.rating.value }}</span>
+                    <span>({{ product.metafields.reviews.rating_count.value }})</span>
+                  </div>
+                {%- endif -%}
+              </footer>
+            </section>
+          </article>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  // Simple carousel functionality
+  document.addEventListener('DOMContentLoaded', function() {
+    const track = document.querySelector('[data-carousel-track]');
+    const prevBtn = document.querySelector('[data-carousel-prev]');
+    const nextBtn = document.querySelector('[data-carousel-next]');
+    const counter = document.querySelector('[data-carousel-counter]');
+    
+    if (!track) return;
+    
+    let currentIndex = 0;
+    const items = track.children;
+    const totalItems = items.length;
+    
+    function updateCarousel() {
+      const itemWidth = items[0].offsetWidth;
+      const gap = 24; // 1.5rem gap
+      track.scrollTo({
+        left: currentIndex * (itemWidth + gap),
+        behavior: 'smooth'
+      });
+      counter.textContent = `${currentIndex + 1} / ${totalItems}`;
+    }
+    
+    prevBtn.addEventListener('click', () => {
+      currentIndex = Math.max(0, currentIndex - 1);
+      updateCarousel();
+    });
+    
+    nextBtn.addEventListener('click', () => {
+      currentIndex = Math.min(totalItems - 1, currentIndex + 1);
+      updateCarousel();
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Featured Products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Featured products"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Featured Products",
+      "blocks": [
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

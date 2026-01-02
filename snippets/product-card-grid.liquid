@@ -1,0 +1,56 @@
+{% comment %}
+  Product Card - Grid Layout (Compact)
+  Reusable snippet for displaying products in grid
+  Usage: {% render 'product-card-grid', product: product %}
+{% endcomment %}
+
+{%- if product != blank -%}
+  <article class="product-card--grid">
+    {%- comment -%} Product Image {%- endcomment -%}
+    <figure>
+      {%- if product.featured_image -%}
+        <img 
+          src="{{ product.featured_image | image_url: width: 600 }}" 
+          alt="{{ product.featured_image.alt | escape }}"
+          loading="lazy"
+          width="600"
+          height="600"
+        >
+      {%- endif -%}
+    </figure>
+    
+    {%- comment -%} Product Header {%- endcomment -%}
+    <header class="card-header">
+      <a href="{{ product.url }}" class="stretched-link">
+        <h4 class="card-title">{{ product.title }}</h4>
+      </a>
+      
+      {%- comment -%} Rating (if using a review app) {%- endcomment -%}
+      {%- if product.metafields.reviews.rating.value != blank -%}
+        <div class="rating" aria-label="Rating">
+          <span class="icon icon-solid-star"></span>
+          <span class="rating-average">{{ product.metafields.reviews.rating.value }}</span>
+          <span>({{ product.metafields.reviews.rating_count.value }})</span>
+        </div>
+      {%- endif -%}
+    </header>
+    
+    {%- comment -%} Product Footer with Price {%- endcomment -%}
+    <footer class="card-footer">
+      <div class="flex-1">
+        <div class="price-badge">
+          <div class="price-badge__content">
+            <div class="price-badge__price">
+              {{ product.price | money }}
+              {%- if product.compare_at_price > product.price -%}
+                +
+              {%- endif -%}
+            </div>
+            <div class="price-badge__arrow"></div>
+            <div class="price-badge__arrow-fill"></div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </article>
+{%- endif -%}
